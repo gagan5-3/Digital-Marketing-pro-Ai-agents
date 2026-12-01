@@ -1,0 +1,50 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    command: ["uvicorn", "marketing_ai.api:app", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--limit-concurrency", "16"]
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 128
+    networks: [backend]
+  dashboard:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    command: ["streamlit", "run", "dashboard.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.enableXsrfProtection=true", "--server.enableCORS=true", "--server.maxUploadSize=1", "--browser.gatherUsageStats=false"]
+    environment:
+      MARKETING_OFFLINE_ONLY: "1"
+    read_only: true
+    tmpfs: ["/tmp:size=64m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+    cpus: 1
+    pids_limit: 128
+    networks: [backend]
+  gateway:
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443"]
+    environment:
+      API_DOMAIN: ${API_DOMAIN:?Set API_DOMAIN}
+      DASHBOARD_DOMAIN: ${DASHBOARD_DOMAIN:?Set DASHBOARD_DOMAIN}
+      ACCESS_USER: ${ACCESS_USER:?Set ACCESS_USER}
+      ACCESS_HASH: ${ACCESS_HASH:?Set ACCESS_HASH}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [backend, edge]
+    depends_on: [api, dashboard]
+networks:
+  backend:
+    internal: true
+  edge: {}
+volumes:
+  caddy_data: {}
+  caddy_config: {}

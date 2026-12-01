@@ -1,0 +1,23 @@
+(protected) {
+    basic_auth {
+        {$ACCESS_USER} {$ACCESS_HASH}
+    }
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        Referrer-Policy "no-referrer"
+        X-Frame-Options "DENY"
+        -Server
+    }
+    request_body {
+        max_size 1MB
+    }
+}
+{$API_DOMAIN} {
+    import protected
+    reverse_proxy api:8000
+}
+{$DASHBOARD_DOMAIN} {
+    import protected
+    reverse_proxy dashboard:8501
+}

@@ -82,3 +82,7 @@ interpret template output as real marketing research.
 ## v0.1.0 release preparation
 
 The upgraded dashboard supports four task modes, optional provider selection, and JSON/Markdown downloads. See [release checklist](docs/release-checklist.md). The primary CLI and dashboard share task dispatch; legacy commands are retained as compatibility interfaces.
+
+## Ten-agent development preview
+
+See [agent input schemas and examples](docs/agents.md). All ten agents are available in the primary CLI and dashboard; the legacy CLI retains its original commands. Paid campaign agents share a metrics engine. No live marketing APIs are used.

@@ -1,13 +1,27 @@
 # Contributing
 
-Everyone is welcome. Check existing issues before starting substantial work.
-Fork the repository, create a branch, make a focused change, and run
-`python -m unittest discover -s tests -v` before opening a pull request.
+Thanks for helping improve this open-source toolkit. Check existing issues before starting substantial work. Fork the repo, use a focused branch, and explain your changes and actual test results in the pull request.
 
-Explain the problem, solution and test results in your PR. Include regression
-tests for bug fixes. Do not submit secrets, private customer data, copied code
-without permission, or bulk low-value changes. Review AI-generated code yourself.
+## Setup and tests
 
-Starter tasks: improve HTML parsing edge cases, add CLI tests, improve examples,
-or propose accessible output formats. Discuss new dependencies and network
-integrations first. Contributions are licensed under MIT. Be respectful.
+Python 3.10+:
+
+```sh
+python -m pip install -e ".[dev]"
+python -m pytest -v
+python -m unittest discover -s tests -v
+marketing-ai workflow examples/demo.json
+```
+
+The repository currently contains two complementary implementations: the
+`marketing_agents` offline CLI and the separate `marketing_ai` workflow and
+dashboard package. Please state which package your change affects, and add
+regression tests for bug fixes. Avoid duplicate features without discussion.
+
+Beginner-friendly tasks include documentation, HTML parser edge cases, CLI
+tests, synthetic examples, and accessible UI improvements.
+
+Do not submit credentials, private customer data, unlicensed source code,
+fabricated marketing results, or bulk low-value changes. Review AI-generated
+changes before submitting them. Be respectful. Contributors' code is
+distributed under the project's MIT license.

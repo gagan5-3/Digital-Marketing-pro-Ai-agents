@@ -1,4 +1,4 @@
-name: Python tests
+name: Python tests and package build
 on: [push, pull_request]
 permissions:
   contents: read
@@ -6,6 +6,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ['3.10', '3.11', '3.12', '3.13']
     steps:
@@ -13,4 +14,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: python -m unittest discover -s tests -v
+      - name: Install optional development dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Run all Python tests (both packages)
+        run: python -m pytest -v
+      - name: Verify original standard-library test runner
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test marketing-ai workflow CLI
+        run: marketing-ai workflow examples/demo.json
+      - name: Build Python distribution
+        run: python -m build

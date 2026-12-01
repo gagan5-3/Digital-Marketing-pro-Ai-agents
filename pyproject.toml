@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "digital-marketing-pro-ai-agents"
-version = "0.1.0.dev0"
+version = "0.1.0rc1"
 description = "Evidence-based marketing automation toolkit"
 readme = "README.md"
 license = {file = "LICENSE"}

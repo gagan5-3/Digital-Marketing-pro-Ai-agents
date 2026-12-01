@@ -2,19 +2,15 @@
 import json
 import streamlit as st
 from marketing_ai.service import execute
+from marketing_ai.examples import EXAMPLES
 from marketing_ai.ai import interpret
 from marketing_ai.providers import HTTPProvider, ProviderError
 from marketing_ai.reports import export_json, export_markdown
 
 st.set_page_config(page_title="Marketing AI Toolkit", layout="wide")
 st.title("Marketing AI Toolkit")
-st.caption("Evidence-based research · v0.1.0 release candidate")
-examples = {
-    "seo": {"html": "<title>Sample bakery</title><h1>Fresh bread</h1>"},
-    "content": {"topic": "Sourdough", "audience": "Home bakers"},
-    "competitor": {"own": {"delivery": False}, "competitors": {"Sample rival": {"delivery": True}}},
-    "workflow": {"html": "<h1>Sample bakery</h1>", "topic": "Bread", "audience": "Home bakers", "own": {"delivery": False}, "competitors": {"Sample rival": {"delivery": True}}},
-}
+st.caption("Evidence-based research · Ten-agent development preview")
+examples = EXAMPLES
 task = st.sidebar.selectbox("Marketing agent", list(examples))
 provider = st.sidebar.selectbox("AI provider", ["Offline", "anthropic", "openai", "gemini", "ollama"])
 model = st.sidebar.text_input("Model ID") if provider != "Offline" else ""

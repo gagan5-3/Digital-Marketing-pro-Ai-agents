@@ -3,14 +3,14 @@ import argparse
 import json
 import logging
 from pathlib import Path
-from .service import execute
+from .service import execute, TASKS
 from .ai import interpret
 from .providers import from_env, ProviderError
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("agent", choices=["seo", "content", "competitor", "workflow"])
+    parser.add_argument("agent", choices=TASKS)
     parser.add_argument("input", type=Path, help="JSON input file")
     parser.add_argument('--ai', action='store_true', help='Send evidence to configured model')
     args = parser.parse_args()

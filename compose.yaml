@@ -4,6 +4,8 @@ services:
       context: .
       dockerfile: deploy/Dockerfile
     command: ["uvicorn", "marketing_ai.api:app", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--limit-concurrency", "16"]
+    environment:
+      MARKETING_REQUESTS_PER_MINUTE: "30"
     read_only: true
     tmpfs: ["/tmp:size=64m"]
     cap_drop: [ALL]

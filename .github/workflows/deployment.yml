@@ -1,0 +1,49 @@
+name: Deployment smoke tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      API_DOMAIN: api.localhost
+      DASHBOARD_DOMAIN: dashboard.localhost
+      ACCESS_USER: smoke
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate temporary credentials
+        run: |
+          password=$(openssl rand -hex 24)
+          echo "::add-mask::$password"
+          echo "SMOKE_PASSWORD=$password" >> "$GITHUB_ENV"
+          hash=$(docker run --rm caddy:2-alpine caddy hash-password --plaintext "$password")
+          echo "::add-mask::$hash"
+          echo "ACCESS_HASH=$hash" >> "$GITHUB_ENV"
+      - name: Validate configuration and build
+        run: |
+          docker compose config --quiet
+          docker compose run --rm --no-deps gateway caddy validate --config /etc/caddy/Caddyfile
+          docker compose up -d --build
+      - name: Verify authentication and API limits
+        run: |
+          set -eu
+          api=https://api.localhost
+          dash=https://dashboard.localhost
+          for i in $(seq 1 60); do
+            if curl -kfsS --resolve api.localhost:443:127.0.0.1 -u "$ACCESS_USER:$SMOKE_PASSWORD" "$api/health"; then break; fi
+            sleep 2
+          done
+          test "$(curl -ksS --resolve api.localhost:443:127.0.0.1 -o /dev/null -w '%{http_code}' "$api/health")" = 401
+          curl -kfsS --resolve api.localhost:443:127.0.0.1 -u "$ACCESS_USER:$SMOKE_PASSWORD" "$api/health"
+          test "$(curl -ksS --resolve dashboard.localhost:443:127.0.0.1 -o /dev/null -w '%{http_code}' "$dash/")" = 401
+          curl -kfsS --retry 10 --retry-all-errors --resolve dashboard.localhost:443:127.0.0.1 -u "$ACCESS_USER:$SMOKE_PASSWORD" "$dash/_stcore/health"
+          for i in $(seq 1 30); do
+            curl -kfsS --resolve api.localhost:443:127.0.0.1 -u "$ACCESS_USER:$SMOKE_PASSWORD" -H 'Content-Type: application/json' -d '{"topic":"Bread","audience":"Bakers"}' "$api/agents/content/run" >/dev/null
+          done
+          test "$(curl -ksS --resolve api.localhost:443:127.0.0.1 -u "$ACCESS_USER:$SMOKE_PASSWORD" -H 'Content-Type: application/json' -d '{}' -o /dev/null -w '%{http_code}' "$api/agents/content/run")" = 429
+          test -z "$(docker compose port api 8000 2>/dev/null || true)"
+          test -z "$(docker compose port dashboard 8501 2>/dev/null || true)"
+      - name: Cleanup
+        if: always()
+        run: docker compose down -v

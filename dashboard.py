@@ -1,5 +1,6 @@
 """Interactive local marketing research dashboard."""
 import json
+import os
 import streamlit as st
 from marketing_ai.service import execute
 from marketing_ai.examples import EXAMPLES
@@ -12,7 +13,7 @@ st.title("Marketing AI Toolkit")
 st.caption("Evidence-based research · Ten-agent development preview")
 examples = EXAMPLES
 task = st.sidebar.selectbox("Marketing agent", list(examples))
-provider = st.sidebar.selectbox("AI provider", ["Offline", "anthropic", "openai", "gemini", "ollama"])
+provider = st.sidebar.selectbox("AI provider", ["Offline"] if os.getenv("MARKETING_OFFLINE_ONLY") == "1" else ["Offline", "anthropic", "openai", "gemini", "ollama"])
 model = st.sidebar.text_input("Model ID") if provider != "Offline" else ""
 consent = st.sidebar.checkbox("Send evidence to selected provider") if provider != "Offline" else False
 st.sidebar.caption("Cloud requests may incur costs. Configure keys in your environment. Never enter confidential data.")

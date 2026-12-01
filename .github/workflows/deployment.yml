@@ -1,0 +1,19 @@
+name: Deployment configuration checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose and build image
+        env:
+          API_DOMAIN: api.example.com
+          DASHBOARD_DOMAIN: dashboard.example.com
+          ACCESS_USER: test
+          ACCESS_HASH: placeholder
+        run: |
+          docker compose -f deploy/compose.yml config --quiet
+          docker compose -f deploy/compose.yml build api
+          docker run --rm --entrypoint python $(docker compose -f deploy/compose.yml images -q api) -c "from marketing_ai.api import app; import streamlit; print(app.title)"

@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.1.0 (prepared, not published)
+## 0.2.0 (prepared)
+
+- Ten offline marketing agents and shared CLI/dashboard dispatch.
+- Local FastAPI REST interface and stdio MCP tools.
+- REST and MCP protocol tests.
+
+## 0.1.0
 
 - Offline SEO, content and competitor analysis with structured workflow.
 - Optional Claude, OpenAI, Gemini and Ollama adapters.

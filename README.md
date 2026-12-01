@@ -1,7 +1,7 @@
 # Digital Marketing AI Agents
 
 An MIT-licensed, early-stage Python marketing research toolkit. It offers
-three local analysis agents, optional Claude/OpenAI/Gemini/Ollama text
+ten local analysis agents, optional Claude/OpenAI/Gemini/Ollama text
 interpretation, a structured evidence workflow, and a Streamlit
 development-preview dashboard.
 
@@ -63,7 +63,7 @@ python -m pip install -e ".[dashboard]"
 streamlit run dashboard.py
 ```
 
-The dashboard supports four task modes and report downloads. The legacy `marketing_agents` interface is included in the same distribution and shares the primary SEO and provider engines. Legacy editorial and HTML comparison output formats are retained.
+The dashboard supports ten agent modes plus workflow and report downloads. The legacy `marketing_agents` interface is included in the same distribution and shares the primary SEO and provider engines. Legacy editorial and HTML comparison output formats are retained.
 Provider adapters are available but live behavior remains unverified.
 
 ## Tests, documentation and contribution
@@ -81,8 +81,12 @@ interpret template output as real marketing research.
 
 ## v0.1.0 release preparation
 
-The upgraded dashboard supports four task modes, optional provider selection, and JSON/Markdown downloads. See [release checklist](docs/release-checklist.md). The primary CLI and dashboard share task dispatch; legacy commands are retained as compatibility interfaces.
+The upgraded dashboard supports ten agent modes plus workflow, optional provider selection, and JSON/Markdown downloads. See [release checklist](docs/release-checklist.md). The primary CLI and dashboard share task dispatch; legacy commands are retained as compatibility interfaces.
 
 ## Ten-agent development preview
 
 See [agent input schemas and examples](docs/agents.md). All ten agents are available in the primary CLI and dashboard; the legacy CLI retains its original commands. Paid campaign agents share a metrics engine. No live marketing APIs are used.
+
+## REST API and MCP (v0.2.0)
+
+See [local interface setup](docs/interfaces.md). These interfaces run offline and do not send data to cloud providers.

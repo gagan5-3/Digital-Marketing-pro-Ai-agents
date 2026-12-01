@@ -7,4 +7,4 @@ def test_shared_seo():
     assert legacy(html)["missing_alt"] == analyze(html)["missing_alt"] == 1
 
 def test_release_version():
-    assert __version__ == "0.1.0"
+    assert __version__ == "0.2.0"

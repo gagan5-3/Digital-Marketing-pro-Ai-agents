@@ -24,3 +24,10 @@ jobs:
         run: marketing-ai workflow examples/demo.json
       - name: Build Python distribution
         run: python -m build
+      - name: Verify installed wheel interfaces outside checkout
+        run: |
+          python -m venv /tmp/marketing-wheel
+          /tmp/marketing-wheel/bin/python -m pip install --no-deps dist/*.whl
+          cd /tmp
+          /tmp/marketing-wheel/bin/python -m marketing_agents content Bread Bakers
+          /tmp/marketing-wheel/bin/marketing-ai --help

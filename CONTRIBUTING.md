@@ -13,9 +13,7 @@ python -m unittest discover -s tests -v
 marketing-ai workflow examples/demo.json
 ```
 
-The repository currently contains two complementary implementations: the
-`marketing_agents` offline CLI and the separate `marketing_ai` workflow and
-dashboard package. Please state which package your change affects, and add
+The primary implementation is `marketing_ai`; `marketing_agents` is the legacy compatibility interface. Please state which package your change affects, and add
 regression tests for bug fixes. Avoid duplicate features without discussion.
 
 Beginner-friendly tasks include documentation, HTML parser edge cases, CLI

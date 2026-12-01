@@ -1,0 +1,15 @@
+{
+  "html": "<html><head><title>Example Bakery</title></head><body><h1>Fresh bread</h1><img src='bread.jpg'></body></html>",
+  "topic": "Sourdough bread",
+  "audience": "home bakers",
+  "own": {
+    "delivery": false,
+    "organic": true
+  },
+  "competitors": {
+    "Sample Bakery": {
+      "delivery": true,
+      "organic": false
+    }
+  }
+}

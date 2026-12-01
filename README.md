@@ -1,8 +1,9 @@
 # Digital Marketing Pro AI Agents
 
 Development preview: three offline marketing tools with a sequential workflow.
-No live model or marketing API integration is implemented yet. Outputs use
-supplied evidence and templates, not AI-generated research.
+Offline outputs use supplied evidence and templates. Optional AI interpretation
+uses model adapters for OpenAI, Claude, Gemini or Ollama. Live calls are unverified;
+marketing APIs are not implemented.
 
 ## Quick start
 
@@ -31,6 +32,28 @@ Individual CLI commands accept JSON objects:
 
 See examples/demo.json for a synthetic workflow dataset. No search volume,
 rankings, advertising performance or market share is inferred.
+
+## Optional AI interpretation
+
+Set MARKETING_PROVIDER to openai, anthropic, gemini or ollama and
+MARKETING_MODEL to a model available in your account or local installation.
+Set the corresponding API key in your environment (see .env.example).
+The .env.example file is not automatically loaded.
+
+```sh
+marketing-ai workflow examples/demo.json --ai
+```
+
+This sends supplied evidence to the chosen provider; remove confidential data
+before using cloud services. AI output is advisory, not verified fact.
+No external marketing actions are performed.
+
+## Dashboard
+
+```sh
+python -m pip install -e ".[dashboard]"
+streamlit run dashboard.py
+```
 
 ## Status
 

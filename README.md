@@ -79,3 +79,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [ROADMAP.md](ROADMAP.md),
 [developer instructions](docs/development.md), and [MIT LICENSE](LICENSE).
 The repository includes synthetic examples and GitHub Actions CI. Do not
 interpret template output as real marketing research.
+
+## Release candidate
+
+The upgraded dashboard supports four task modes, optional provider selection, and JSON/Markdown downloads. See [release checklist](docs/release-checklist.md). The primary CLI and dashboard share task dispatch; legacy implementation consolidation is not complete.

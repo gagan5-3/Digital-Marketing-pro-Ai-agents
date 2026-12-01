@@ -3,12 +3,9 @@ import argparse
 import json
 import logging
 from pathlib import Path
-from .workflow import run
+from .service import execute
 from .ai import interpret
 from .providers import from_env, ProviderError
-from .seo import analyze
-from .content import brief
-from .competitor import compare
 
 
 def main() -> int:
@@ -22,10 +19,7 @@ def main() -> int:
         data = json.loads(args.input.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
             raise ValueError("Expected a JSON object")
-        if args.agent == "workflow":
-            result = run(data)
-        else:
-            result = {"seo": analyze, "content": brief, "competitor": compare}[args.agent](**data)
+        result = execute(args.agent, data)
         if args.ai:
             result = {"evidence": result, "ai_recommendations": interpret(args.agent, result, from_env())}
         print(json.dumps(result, indent=2, ensure_ascii=False))

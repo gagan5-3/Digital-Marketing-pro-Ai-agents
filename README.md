@@ -1,65 +1,81 @@
-# Digital Marketing Pro AI Agents
+# Digital Marketing AI Agents
 
-Development preview: three offline marketing tools with a sequential workflow.
-Offline outputs use supplied evidence and templates. Optional AI interpretation
-uses model adapters for OpenAI, Claude, Gemini or Ollama. Live calls are unverified;
-marketing APIs are not implemented.
+An MIT-licensed, early-stage Python marketing research toolkit. It offers
+three local analysis agents, optional Claude/OpenAI/Gemini/Ollama text
+interpretation, a second structured evidence workflow, and a Streamlit
+development-preview dashboard.
 
-## Quick start
+**Status:** experimental. Local analyses use supplied evidence; they do not
+fetch live websites, measure search traffic, or guarantee SEO rankings. Cloud
+AI calls require the provider's API key, may cost money, and have not been
+live-verified.
 
-Python 3.10+:
+## Quick start: lightweight offline agents
+
+Requires Python 3.10+. No third-party dependencies for this CLI:
 
 ```sh
-python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
-marketing-ai workflow examples/demo.json
-python -m pytest
+python -m marketing_agents seo examples/page.html
+python -m marketing_agents content "local SEO" "small businesses"
+python -m marketing_agents competitor examples/page.html examples/competitor.html
 ```
 
-## Agents
+Outputs are JSON. The SEO agent checks title, description, H1 count and
+image alt attributes. The content agent creates a rule-based editorial
+brief. The competitor agent compares two supplied HTML pages.
 
-- SEO: inspect supplied HTML title, description, headings and missing alt attributes.
-- Content: build an editorial brief from topic, audience and goal.
-- Competitor: compare explicitly supplied boolean features; missing evidence is unknown.
-- Workflow: hand SEO findings and competitor evidence to the content brief.
+### Optional AI interpretation
 
-Individual CLI commands accept JSON objects:
-- seo: {"html":"<h1>Example</h1>"}
-- content: {"topic":"Bread","audience":"Bakers"}
-- competitor: {"own":{"delivery":false},"competitors":{"B":{"delivery":true}}}
+Use a model identifier available in your account, and set one of
+`ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `GEMINI_API_KEY` in your shell,
+or start Ollama locally:
 
-See examples/demo.json for a synthetic workflow dataset. No search volume,
-rankings, advertising performance or market share is inferred.
+```sh
+python -m marketing_agents.ai --provider ollama --model MODEL_ID seo examples/page.html
+```
 
-## Optional AI interpretation
+See [AI provider instructions](docs/ai-providers.md). No secrets should be
+committed. Supplied marketing data is shared with cloud providers if selected.
 
-Set MARKETING_PROVIDER to openai, anthropic, gemini or ollama and
-MARKETING_MODEL to a model available in your account or local installation.
-Set the corresponding API key in your environment (see .env.example).
-The .env.example file is not automatically loaded.
+## Structured research workflow and dashboard
+
+An additional `marketing_ai` Python package provides JSON-input SEO,
+editorial and competitor-feature analysis with a sequential workflow.
+
+```sh
+python -m pip install -e ".[dev]"
+marketing-ai workflow examples/demo.json
+python -m pytest -v
+```
+
+To optionally obtain model recommendations for the workflow, configure
+`MARKETING_PROVIDER` and `MARKETING_MODEL` plus the required API key as
+shown in [.env.example](.env.example) and run:
 
 ```sh
 marketing-ai workflow examples/demo.json --ai
 ```
 
-This sends supplied evidence to the chosen provider; remove confidential data
-before using cloud services. AI output is advisory, not verified fact.
-No external marketing actions are performed.
-
-## Dashboard
+To run the **development-preview dashboard**:
 
 ```sh
 python -m pip install -e ".[dashboard]"
 streamlit run dashboard.py
 ```
 
-## Status
+The dashboard takes workflow JSON and can download results. The two Python
+packages are currently separate interfaces; they are **not yet unified**.
+Provider adapters are available but live behavior remains unverified.
 
-Pre-release development. Tests are supplied; consult actual CI results before
-relying on this build. See ROADMAP.md for unfinished work.
+## Tests, documentation and contribution
 
-## Development and license
+```sh
+python -m pip install -e ".[dev]"
+python -m pytest -v
+python -m unittest discover -s tests -v
+```
 
-See [developer guide](docs/development.md) and [MIT license](LICENSE).
+See [CONTRIBUTING.md](CONTRIBUTING.md), [ROADMAP.md](ROADMAP.md),
+[developer instructions](docs/development.md), and [MIT LICENSE](LICENSE).
+The repository includes synthetic examples and GitHub Actions CI. Do not
+interpret template output as real marketing research.

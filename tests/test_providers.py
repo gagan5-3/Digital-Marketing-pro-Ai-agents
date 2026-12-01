@@ -7,7 +7,7 @@ from marketing_agents.providers import generate
 
 class ProviderTests(unittest.TestCase):
     @patch.dict("os.environ", {"ANTHROPIC_API_KEY": "test", "OPENAI_API_KEY": "test", "GEMINI_API_KEY": "test"})
-    @patch("marketing_agents.providers.urlopen")
+    @patch("marketing_ai.providers.safe_open")
     def test_adapters(self, request):
         cases = {
             "claude": {"content": [{"type": "text", "text": "ok"}]},
@@ -30,7 +30,7 @@ class ProviderTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             generate("unknown", "model", "hello")
 
-    @patch("marketing_agents.providers.urlopen")
+    @patch("marketing_ai.providers.safe_open")
     def test_empty_response(self, request):
         request.return_value = io.BytesIO(b'{"response": ""}')
         with self.assertRaises(RuntimeError):

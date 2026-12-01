@@ -22,7 +22,7 @@ class Page(HTMLParser):
             self.h1_count += 1
         elif tag == "img":
             self.images += 1
-            self.missing_alt += int("alt" not in data)
+            self.missing_alt += int("alt" not in data or data["alt"] is None)
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
@@ -33,8 +33,8 @@ class Page(HTMLParser):
             self.title += data
 
 
-def analyze(html: str) -> dict:
-    if not html.strip():
+def analyze(html: str, *, allow_empty: bool = False) -> dict:
+    if not isinstance(html, str) or (not allow_empty and not html.strip()):
         raise ValueError("HTML is required")
     page = Page()
     page.feed(html)

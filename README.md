@@ -2,7 +2,7 @@
 
 An MIT-licensed, early-stage Python marketing research toolkit. It offers
 three local analysis agents, optional Claude/OpenAI/Gemini/Ollama text
-interpretation, a second structured evidence workflow, and a Streamlit
+interpretation, a structured evidence workflow, and a Streamlit
 development-preview dashboard.
 
 **Status:** experimental. Local analyses use supplied evidence; they do not
@@ -12,7 +12,7 @@ live-verified.
 
 ## Quick start: lightweight offline agents
 
-Requires Python 3.10+. No third-party dependencies for this CLI:
+Requires Python 3.10+. Install the project first with `python -m pip install -e .`. No runtime third-party dependencies for this CLI:
 
 ```sh
 python -m marketing_agents seo examples/page.html
@@ -39,7 +39,7 @@ committed. Supplied marketing data is shared with cloud providers if selected.
 
 ## Structured research workflow and dashboard
 
-An additional `marketing_ai` Python package provides JSON-input SEO,
+The primary `marketing_ai` Python package provides JSON-input SEO,
 editorial and competitor-feature analysis with a sequential workflow.
 
 ```sh
@@ -63,8 +63,7 @@ python -m pip install -e ".[dashboard]"
 streamlit run dashboard.py
 ```
 
-The dashboard takes workflow JSON and can download results. The two Python
-packages are currently separate interfaces; they are **not yet unified**.
+The dashboard supports four task modes and report downloads. The legacy `marketing_agents` interface is included in the same distribution and shares the primary SEO and provider engines. Legacy editorial and HTML comparison output formats are retained.
 Provider adapters are available but live behavior remains unverified.
 
 ## Tests, documentation and contribution
@@ -80,6 +79,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [ROADMAP.md](ROADMAP.md),
 The repository includes synthetic examples and GitHub Actions CI. Do not
 interpret template output as real marketing research.
 
-## Release candidate
+## v0.1.0 release preparation
 
-The upgraded dashboard supports four task modes, optional provider selection, and JSON/Markdown downloads. See [release checklist](docs/release-checklist.md). The primary CLI and dashboard share task dispatch; legacy implementation consolidation is not complete.
+The upgraded dashboard supports four task modes, optional provider selection, and JSON/Markdown downloads. See [release checklist](docs/release-checklist.md). The primary CLI and dashboard share task dispatch; legacy commands are retained as compatibility interfaces.

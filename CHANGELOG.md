@@ -1,12 +1,11 @@
 # Changelog
 
-## Unreleased (0.1.0.dev0)
+## 0.1.0 (prepared, not published)
 
-- Offline SEO, editorial brief and competitor feature comparison.
-- Sequential research workflow and CLI.
-- Optional model adapters and Streamlit dashboard.
-- Unit and mocked provider contract tests, CI definition and Dockerfile.
+- Offline SEO, content and competitor analysis with structured workflow.
+- Optional Claude, OpenAI, Gemini and Ollama adapters.
+- Streamlit dashboard with JSON and Markdown downloads.
+- Shared SEO and provider engines; legacy command compatibility in one distribution.
+- Automated tests and package build checks.
 
-Live provider calls, Docker execution and release readiness are not verified.
-
-- Added workflow validation, provider size limits, bounded HTTP retries, redirect protection and MIT license.
+Live API calls, Docker runtime and dashboard interaction require manual verification.

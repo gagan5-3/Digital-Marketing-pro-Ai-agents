@@ -1,0 +1,24 @@
+name: OpenSSF Criticality measurement
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Install official measurement tool
+        run: go install github.com/ossf/criticality_score/v2/cmd/criticality_score@v2.0.4
+      - name: Measure repository without unavailable GCP data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          criticality_score -depsdev-disable -format=json https://github.com/gagan5-3/Digital-Marketing-pro-Ai-agents | tee criticality.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: criticality-result
+          path: criticality.json

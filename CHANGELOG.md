@@ -8,3 +8,5 @@
 - Unit and mocked provider contract tests, CI definition and Dockerfile.
 
 Live provider calls, Docker execution and release readiness are not verified.
+
+- Added workflow validation, provider size limits, bounded HTTP retries, redirect protection and MIT license.

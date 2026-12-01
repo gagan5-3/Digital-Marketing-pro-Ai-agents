@@ -1,11 +1,23 @@
 """Common text generation interface and environment-configured HTTP adapters."""
 import json
 import os
+import time
+import logging
+import math
 from dataclasses import dataclass
 from typing import Protocol
-from urllib.request import Request, urlopen
-from urllib.error import URLError
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.error import URLError, HTTPError
 from urllib.parse import quote
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def safe_open(request, timeout):
+    return build_opener(NoRedirect()).open(request, timeout=timeout)
 
 
 class ProviderError(RuntimeError):
@@ -20,8 +32,16 @@ class Provider(Protocol):
 class HTTPProvider:
     name: str
     model: str
+    timeout: float = 60
+    retries: int = 1
+
+    def __post_init__(self) -> None:
+        if not math.isfinite(self.timeout) or not 1 <= self.timeout <= 120 or not 0 <= self.retries <= 3:
+            raise ProviderError('Invalid timeout or retry configuration')
 
     def generate(self, prompt: str) -> str:
+        if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 100_000:
+            raise ProviderError('Prompt must contain 1 to 100000 characters')
         headers = {"Content-Type": "application/json"}
         if self.name == "openai":
             url = "https://api.openai.com/v1/chat/completions"
@@ -42,8 +62,7 @@ class HTTPProvider:
             raise ProviderError("Unsupported provider")
         try:
             request = Request(url, data=json.dumps(body).encode(), headers=headers)
-            with urlopen(request, timeout=60) as response:
-                result = json.load(response)
+            result = self._request(request)
             if self.name == "openai":
                 output = result["choices"][0]["message"]["content"]
             elif self.name == "anthropic":
@@ -58,6 +77,26 @@ class HTTPProvider:
         except (URLError, OSError, ValueError, KeyError, IndexError, TypeError):
             raise ProviderError("Provider request failed or returned an invalid response") from None
 
+    def _request(self, request: Request) -> dict:
+        for attempt in range(self.retries + 1):
+            try:
+                with safe_open(request, self.timeout) as response:
+                    raw = response.read(2_000_001)
+                if len(raw) > 2_000_000:
+                    raise ProviderError("Provider response exceeds size limit")
+                data = json.loads(raw)
+                if not isinstance(data, dict):
+                    raise ProviderError("Expected a JSON object")
+                return data
+            except HTTPError as exc:
+                status = exc.code
+                exc.close()
+                if status not in (429, 502, 503, 504) or attempt == self.retries:
+                    raise ProviderError(f"Provider HTTP error: {status}") from None
+                logging.warning("Transient provider HTTP error %s; retrying", status)
+                time.sleep(2 ** attempt)
+        raise ProviderError("Provider retries exhausted")
+
     @staticmethod
     def _key(name: str) -> str:
         value = os.getenv(name)
@@ -71,4 +110,7 @@ def from_env() -> Provider:
     model = os.getenv("MARKETING_MODEL", "").strip()
     if name not in {"openai", "anthropic", "gemini", "ollama"} or not model:
         raise ProviderError("Set MARKETING_PROVIDER and MARKETING_MODEL")
-    return HTTPProvider(name, model)
+    try:
+        return HTTPProvider(name, model, float(os.getenv('MARKETING_TIMEOUT', '60')), int(os.getenv('MARKETING_RETRIES', '1')))
+    except ValueError:
+        raise ProviderError('Invalid timeout or retry configuration') from None

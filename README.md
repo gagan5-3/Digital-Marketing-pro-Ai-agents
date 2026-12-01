@@ -59,3 +59,7 @@ streamlit run dashboard.py
 
 Pre-release development. Tests are supplied; consult actual CI results before
 relying on this build. See ROADMAP.md for unfinished work.
+
+## Development and license
+
+See [developer guide](docs/development.md) and [MIT license](LICENSE).

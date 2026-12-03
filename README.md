@@ -106,3 +106,8 @@ See [agent input schemas and examples](docs/agents.md). All ten agents are avail
 ## REST API and MCP (v0.2.0)
 
 See [local interface setup](docs/interfaces.md). These interfaces run offline and do not send data to cloud providers.
+
+## Live research preview
+Install `.[research]` and see [live research setup](docs/live-research.md).
+
+See [ecosystem integration examples](docs/integrations.md) and [adoption analytics](docs/adoption.md).

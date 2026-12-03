@@ -1,3 +1,6 @@
+## 0.3.0 (unreleased)
+- Opt-in search and advertising research preview, source status, JSON/XLSX/PDF exports and dashboard.
+
 # Changelog
 
 ## 0.2.0 (prepared)

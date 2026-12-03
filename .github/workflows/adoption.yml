@@ -1,0 +1,27 @@
+name: Public package adoption
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 4 * * 1'
+permissions:
+  contents: read
+jobs:
+  downloads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve public download estimates
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 30 https://pypistats.org/api/packages/digital-marketing-pro-ai-agents/recent -o downloads.json
+          python - <<'PY'
+          import json, os
+          data = json.load(open("downloads.json"))["data"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("## PyPI download estimates (not unique users)\n")
+              for key in ("last_day", "last_week", "last_month"):
+                  f.write(f"- {key}: {int(data[key])}\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pypi-downloads
+          path: downloads.json

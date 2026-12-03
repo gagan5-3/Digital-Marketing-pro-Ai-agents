@@ -39,3 +39,25 @@ if "report" in st.session_state:
     a, b = st.columns(2)
     a.download_button("Download JSON", export_json(report), "marketing-report.json", "application/json")
     b.download_button("Download Markdown", export_markdown(report), "marketing-report.md", "text/markdown")
+
+if os.getenv("MARKETING_OFFLINE_ONLY") != "1":
+    from marketing_ai.research import research
+    from marketing_ai.research_exports import export
+    st.header("Live research preview")
+    brand=st.text_input("Research brand","Adya Organics")
+    website=st.text_input("Research website","https://adyaorganics.com")
+    keywords=st.text_area("Keywords (one per line)","bilona ghee\ncold pressed mustard oil")
+    live_consent=st.checkbox("Send research queries to configured external sources")
+    if st.button("Run live research",disabled=not live_consent):
+        st.session_state.pop("live_report",None)
+        try:
+            st.session_state["live_report"]=research(brand,website,keywords.splitlines())
+        except (ValueError,RuntimeError):
+            st.error("Research failed; check configuration.")
+    if "live_report" in st.session_state:
+        st.json(st.session_state["live_report"])
+        for fmt in ("json","xlsx","pdf"):
+            try:
+                st.download_button("Research "+fmt,export(st.session_state["live_report"],fmt),"research."+fmt)
+            except ImportError:
+                st.caption("Install research extra for "+fmt)

@@ -10,6 +10,22 @@ fetch live websites, measure search traffic, or guarantee SEO rankings. Cloud
 AI calls require the provider's API key, may cost money, and have not been
 live-verified.
 
+## Install from PyPI
+
+[![PyPI](https://img.shields.io/pypi/v/digital-marketing-pro-ai-agents)](https://pypi.org/project/digital-marketing-pro-ai-agents/)
+[![Python CI](https://github.com/gagan5-3/Digital-Marketing-pro-Ai-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/gagan5-3/Digital-Marketing-pro-Ai-agents/actions/workflows/ci.yml)
+
+```sh
+python -m pip install digital-marketing-pro-ai-agents==0.2.0
+marketing-ai --help
+```
+
+Python 3.10–3.14 are covered by repository CI. See [public demo deployment](docs/public-demo.md) for the synthetic-only Streamlit entrypoint.
+
+## Help build the toolkit
+
+Browse [open issues](https://github.com/gagan5-3/Digital-Marketing-pro-Ai-agents/issues?q=is%3Aissue+is%3Aopen) and read [contribution guidelines](CONTRIBUTING.md). Documentation, focused regression tests and accessibility improvements are welcome. Discuss a task before starting and check existing coverage.
+
 ## Quick start: lightweight offline agents
 
 Requires Python 3.10+. Install the project first with `python -m pip install -e .`. No runtime third-party dependencies for this CLI:

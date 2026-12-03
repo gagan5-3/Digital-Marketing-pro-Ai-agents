@@ -1,0 +1,22 @@
+name: Package adoption metrics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  downloads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve PyPI download estimates
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 60 https://pypistats.org/api/packages/digital-marketing-pro-ai-agents/recent -o downloads.json
+          python -m json.tool downloads.json
+          python -c 'import json; d=json.load(open("downloads.json"))["data"]; assert all(isinstance(d[k], int) and d[k]>=0 for k in ("last_day","last_week","last_month"))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pypi-downloads
+          path: downloads.json
+          retention-days: 90
